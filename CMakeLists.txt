@@ -37,16 +37,12 @@ FetchContent_Declare(
   GIT_TAG v3.2.0)
 FetchContent_MakeAvailable(tomlplusplus)
 
-# ## yaml-cpp (config) ran into cmake configuration issue: yaml-cpp is not
-# included in the export targets, but required for the werkzeugkiste-config
-# export: https://github.com/jbeder/yaml-cpp/issues/566 "Install EXPORT ...
-# requires target "yaml-cpp" that is not in any export set"
-# https://github.com/jbeder/yaml-cpp/pull/1007
-
+# yaml-cpp (config): werkzeugkiste-config needs the export targets even
+# when yaml-cpp's own tests are disabled.
 FetchContent_Declare(
   yaml-cpp
   GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
-  GIT_TAG master)
+  GIT_TAG yaml-cpp-0.9.0)
 set(YAML_CPP_BUILD_TESTS
     OFF
     CACHE BOOL "Disable yaml tests" FORCE)
